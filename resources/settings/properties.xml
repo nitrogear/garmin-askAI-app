@@ -1,0 +1,6 @@
+<properties>
+    <property id="openaiKey" type="string"></property>
+    <property id="chatModel" type="string">gpt-6-luna</property>
+    <property id="reasoningEffort" type="string">none</property>
+    <property id="transcribeModel" type="string">gpt-transcribe</property>
+</properties>

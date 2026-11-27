@@ -1,0 +1,36 @@
+<strings>
+    <string id="AppName">Ask AI</string>
+
+    <string id="SetKeyTitle">OpenAI API key</string>
+    <string id="SetKeyPrompt">sk-...</string>
+    <string id="SetChatModelTitle">Answer model</string>
+    <string id="SetSttModelTitle">Speech-to-text model</string>
+    <string id="SetEffortTitle">Reasoning effort (empty = default)</string>
+
+    <string id="HintTap">Tap or START</string>
+    <string id="VersionLabel">version</string>
+    <string id="Recording">Listening</string>
+    <string id="Transcribing">Recognizing</string>
+    <string id="Thinking">Thinking</string>
+    <string id="ErrNoKey">Set OpenAI key in Garmin Connect app settings</string>
+    <string id="ErrNoPhone">No connection to phone</string>
+    <string id="ErrBadKey">Invalid API key</string>
+    <string id="ErrQuota">Rate limit or no credit</string>
+    <string id="ErrTooLarge">Recording too large</string>
+    <string id="ErrMic">Microphone unavailable</string>
+    <string id="ErrEmpty">Nothing recognized</string>
+    <string id="ErrGeneric">Error</string>
+
+    <string id="LengthTitle">Answer length</string>
+    <string id="LenShort">Short</string>
+    <string id="LenMedium">Detailed</string>
+    <string id="LenLong">Extended</string>
+    <string id="LenShortSub">1-2 screens</string>
+    <string id="LenMediumSub">2-4 screens</string>
+    <string id="LenLongSub">4-8 screens</string>
+
+    <string id="SystemPrompt">You are a voice assistant; the answer is read on a small round watch screen. Answer in the same language as the question (Ukrainian by default). Plain text only: no markdown, headings, bullet lists or emoji. Start with the substance, no preamble, don't repeat the question.</string>
+    <string id="LenRuleShort">Length: a short answer of 3-5 sentences, about 300-550 characters.</string>
+    <string id="LenRuleMedium">Length: a substantive answer of 6-10 sentences, about 600-1100 characters. Give the main point and key details. 2-3 paragraphs separated by a blank line are fine.</string>
+    <string id="LenRuleLong">Length: an extended answer of 12-25 sentences, about 1200-2300 characters. Split into 3-6 paragraphs separated by a blank line. Give explanation, details and examples.</string>
+</strings>

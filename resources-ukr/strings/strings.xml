@@ -1,0 +1,36 @@
+<strings>
+    <string id="AppName">Ask AI</string>
+
+    <string id="SetKeyTitle">Ключ OpenAI API</string>
+    <string id="SetKeyPrompt">sk-...</string>
+    <string id="SetChatModelTitle">Модель для відповіді</string>
+    <string id="SetSttModelTitle">Модель розпізнавання мови</string>
+    <string id="SetEffortTitle">Reasoning effort (порожньо = типово)</string>
+
+    <string id="HintTap">Торкніться або START</string>
+    <string id="VersionLabel">версія</string>
+    <string id="Recording">Слухаю</string>
+    <string id="Transcribing">Розпізнаю</string>
+    <string id="Thinking">Думаю</string>
+    <string id="ErrNoKey">Вкажіть ключ OpenAI у налаштуваннях застосунку в Garmin Connect</string>
+    <string id="ErrNoPhone">Немає зв'язку з телефоном</string>
+    <string id="ErrBadKey">Невірний ключ API</string>
+    <string id="ErrQuota">Ліміт запитів або немає коштів</string>
+    <string id="ErrTooLarge">Запис завеликий</string>
+    <string id="ErrMic">Мікрофон недоступний</string>
+    <string id="ErrEmpty">Нічого не розпізнано</string>
+    <string id="ErrGeneric">Помилка</string>
+
+    <string id="LengthTitle">Довжина відповіді</string>
+    <string id="LenShort">Коротка</string>
+    <string id="LenMedium">Змістовна</string>
+    <string id="LenLong">Розширена</string>
+    <string id="LenShortSub">1-2 екрани</string>
+    <string id="LenMediumSub">2-4 екрани</string>
+    <string id="LenLongSub">4-8 екранів</string>
+
+    <string id="SystemPrompt">Ти голосовий асистент, відповідь читають на маленькому круглому екрані годинника. Відповідай мовою запитання (типово українською). Лише простий текст: без markdown, заголовків, списків з маркерами та емодзі. Починай одразу з суті, без вступу та повторення питання.</string>
+    <string id="LenRuleShort">Довжина: коротка відповідь на 3-5 речень, приблизно 300-550 символів.</string>
+    <string id="LenRuleMedium">Довжина: змістовна відповідь на 6-10 речень, приблизно 600-1100 символів. Дай головне й ключові деталі. Можна 2-3 абзаци, розділені порожнім рядком.</string>
+    <string id="LenRuleLong">Довжина: розгорнута відповідь на 12-25 речень, приблизно 1200-2300 символів. Розбий на 3-6 абзаців, розділених порожнім рядком. Дай пояснення, деталі та приклади.</string>
+</strings>

@@ -1,0 +1,14 @@
+<settings>
+    <setting propertyKey="@Properties.openaiKey" title="@Strings.SetKeyTitle" prompt="@Strings.SetKeyPrompt">
+        <settingConfig type="alphaNumeric" required="true"/>
+    </setting>
+    <setting propertyKey="@Properties.chatModel" title="@Strings.SetChatModelTitle">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.reasoningEffort" title="@Strings.SetEffortTitle">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+    <setting propertyKey="@Properties.transcribeModel" title="@Strings.SetSttModelTitle">
+        <settingConfig type="alphaNumeric"/>
+    </setting>
+</settings>
