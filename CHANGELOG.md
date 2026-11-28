@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+- Location for "here" questions now comes from the watch's last known GPS position (falls back to the weather location), so local weather and nearby questions work even when weather data has no place name. Needs the new Location (Positioning) permission.
+- Fixed a possible "Error 400: failed to parse JSON value" when location was added to the question.
+
 ## 0.4
 - Live web search: questions about weather, news, prices, scores and schedules are answered with up-to-date information (OpenAI web search; can be turned off in settings).
 - Every question now includes the current date, time and time zone, so "today", "tomorrow" and "what time is it" are answered correctly.

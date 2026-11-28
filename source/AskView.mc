@@ -4,7 +4,7 @@ import Toybox.System;
 import Toybox.Math;
 import Toybox.WatchUi;
 
-const APP_VERSION = "0.4";
+const APP_VERSION = "0.4.1";
 
 // Minimal UI for a 280x280 round MIP screen (64 colors): black background,
 // white text, one orange accent, red while recording.

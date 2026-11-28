@@ -47,33 +47,44 @@ module Prompts {
             (abs / 3600).format("%02d") + ":" + ((abs % 3600) / 60).format("%02d") + ").";
     }
 
-    // Approximate location from the watch's weather data (no GPS permission
-    // needed). Returns null if the watch has no weather location.
+    // Approximate location: the watch's last known GPS position (no GPS fix is
+    // started), falling back to the weather observation point. Rounded to
+    // ~1 km. Returns null if neither is available.
     function locationRule() as String? {
+        var loc = lastGpsPosition();
+        if (loc == null) {
+            loc = weatherPosition();
+        }
+        if (loc == null) {
+            return null;
+        }
+        var deg = loc.toDegrees();
+        var lat = deg[0] as Double;
+        var lon = deg[1] as Double;
+        // (0, 0) is what an empty position looks like on some devices.
+        if (lat == 0.0d && lon == 0.0d) {
+            return null;
+        }
+        System.println("Location: " + lat.format("%.2f") + ", " + lon.format("%.2f"));
+        return "The user's approximate location: latitude " + lat.format("%.2f") +
+            ", longitude " + lon.format("%.2f") + ". " +
+            "Use it when the question refers to 'here', local weather, nearby places, etc.";
+    }
+
+    function lastGpsPosition() as Position.Location? {
+        var info = Position.getInfo();
+        if (info == null || info.accuracy == Position.QUALITY_NOT_AVAILABLE) {
+            return null;
+        }
+        return info.position;
+    }
+
+    function weatherPosition() as Position.Location? {
         if (!(Toybox has :Weather)) {
             return null;
         }
         var cc = Weather.getCurrentConditions();
-        if (cc == null) {
-            return null;
-        }
-        var where = null;
-        // Name (deprecated by Garmin, may be null on newer firmware) ...
-        var name = cc.observationLocationName;
-        if (name instanceof String && name.length() > 0) {
-            where = name;
-        }
-        // ... otherwise rounded coordinates of the weather observation point.
-        if (where == null && cc.observationLocationPosition != null) {
-            var deg = (cc.observationLocationPosition as Position.Location).toDegrees();
-            where = "latitude " + (deg[0] as Double).format("%.2f") +
-                ", longitude " + (deg[1] as Double).format("%.2f");
-        }
-        if (where == null) {
-            return null;
-        }
-        return "The user's approximate location: " + where + ". " +
-            "Use it when the question refers to \"here\", local weather, nearby places, etc.";
+        return cc != null ? cc.observationLocationPosition : null;
     }
 
     function languageRule(language as String) as String {

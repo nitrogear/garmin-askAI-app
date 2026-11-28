@@ -35,7 +35,7 @@
 
 **Назва:** Ask AI
 
-**Версія:** 0.4
+**Версія:** 0.4.1
 
 **Категорія:** Tools / Інструменти
 
@@ -65,6 +65,9 @@ Press START and ask a question by voice (up to 15 seconds) — the watch shows C
 
 Requires: a phone with Garmin Connect nearby (internet over Bluetooth) and an OpenAI API key with credit.
 
+**Що нового (0.4.1):**
+Approximate location now uses the watch's last known GPS position, so "here" questions (local weather, nearby places) work reliably. Requires the Location permission. Fixed a possible "Error 400" when location was sent.
+
 **Що нового (0.4):**
 Live web search for current info (weather, news, prices, scores); current date, time and approximate location added to questions; new settings to turn web search and location off.
 
@@ -77,6 +80,7 @@ Live web search for current info (weather, news, prices, scores); current date, 
 **Дозволи (пояснення, якщо форма питає):**
 - Microphone (AudioInput) — запис голосового запитання, лише поки застосунок відкритий.
 - Communications — надсилання запису на OpenAI для розпізнавання та отримання відповіді.
+- Positioning — остання відома позиція годинника (без увімкнення GPS), округлена до ~1 км, для запитань про погоду й місця «тут». Вимикається в налаштуваннях («Send approximate location»).
 
 **Приватність (коротко):**
 Застосунок не має власного сервера. Запис голосу надсилається напряму в OpenAI API
