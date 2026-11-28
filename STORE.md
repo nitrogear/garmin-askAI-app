@@ -4,9 +4,9 @@
 
 - [ ] `./package.sh` → `bin/AskAI.iq` (збирається без ключа; скрипт перевіряє, що секретів немає)
 - [ ] Іконка для Store: `store/icon-500.png` (500×500)
-- [ ] Hero image (необов'язково): `store/hero-1440x720.png` (1440×720, PNG, ~350 KB; ліміт 2048 KB).
+- [ ] Hero image (необов'язково): `docs/hero-1440x720.png` (1440×720, PNG, ~350 KB; ліміт 2048 KB).
       Перегенерувати: `swift store/make_hero.swift`
-- [ ] Скріншоти: у симуляторі **File → Save Screen Capture** — головний екран, запис, відповідь
+- [ ] Скріншоти (`docs/screenshots/`, кожен до 150 KB): у симуляторі **File → Save Screen Capture** — головний екран, запис, відповідь
 - [ ] Тексти нижче скопійовано в поля форми
 - [ ] Sideload-версію (`AskAI-watch.prg`) видалено з `GARMIN/Apps/` на годиннику
 

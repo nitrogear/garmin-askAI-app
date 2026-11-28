@@ -92,5 +92,5 @@ thumb.lineWidth = 7; thumb.lineCapStyle = .round; thumb.stroke()
 
 NSGraphicsContext.restoreGraphicsState()
 let data = rep.representation(using: .png, properties: [:])!
-try! data.write(to: URL(fileURLWithPath: "store/hero-1440x720.png"))
-print("store/hero-1440x720.png")
+try! data.write(to: URL(fileURLWithPath: "docs/hero-1440x720.png"))
+print("docs/hero-1440x720.png")

@@ -2,6 +2,15 @@
 
 Натискаєте кнопку → говорите (до 15 с) → годинник показує коротку відповідь.
 
+![Ask AI](docs/hero-1440x720.png)
+
+<p align="center">
+  <img src="docs/screenshots/1-home.jpg" width="200" alt="Home">
+  <img src="docs/screenshots/3-listening.jpg" width="200" alt="Listening">
+  <img src="docs/screenshots/2-thinking.jpg" width="200" alt="Thinking">
+  <img src="docs/screenshots/4-answer.jpg" width="200" alt="Answer">
+</p>
+
 ## Як це працює
 
 ```
