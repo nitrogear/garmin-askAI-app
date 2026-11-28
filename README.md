@@ -72,6 +72,14 @@ echo 'sk-...' > ~/garmin-keys/openai.key && chmod 600 ~/garmin-keys/openai.key
    - зручно: завантажте `.iq` у Connect IQ Store як **Beta app** (видно лише вам).
      Тоді ключ задається з телефону, як і планували.
 
+## Connect IQ Store (Beta)
+
+```bash
+./package.sh
+```
+
+Збирає `bin/AskAI.iq` без ключа (з перевіркою на секрети). Порядок завантаження, тексти для форми та іконка — у [STORE.md](STORE.md) і `store/`.
+
 ## Що треба перевірити на першому тесті (не підтверджено документацією)
 
 - `Audio.Capture` викликається як функції модуля, а `Recorder` передається як об'єкт Callbacks.

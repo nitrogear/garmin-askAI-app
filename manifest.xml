@@ -12,6 +12,8 @@
         <iq:languages>
             <iq:language>ukr</iq:language>
             <iq:language>eng</iq:language>
+            <iq:language>deu</iq:language>
+            <iq:language>spa</iq:language>
         </iq:languages>
         <iq:barrels/>
     </iq:application>

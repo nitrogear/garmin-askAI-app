@@ -1,0 +1,33 @@
+<strings>
+    <string id="AppName">Ask AI</string>
+
+    <string id="SetKeyTitle">Clave de API de OpenAI</string>
+    <string id="SetKeyPrompt">sk-...</string>
+    <string id="SetChatModelTitle">Modelo de respuesta</string>
+    <string id="SetSttModelTitle">Modelo de reconocimiento de voz</string>
+    <string id="SetWebSearchTitle">Búsqueda web (datos actuales, coste extra)</string>
+    <string id="SetLocationTitle">Enviar ubicación aproximada</string>
+    <string id="SetEffortTitle">Reasoning effort (vacío = predeterminado)</string>
+
+    <string id="HintTap">Toca o pulsa START</string>
+    <string id="VersionLabel">versión</string>
+    <string id="Recording">Escuchando</string>
+    <string id="Transcribing">Reconociendo</string>
+    <string id="Thinking">Pensando</string>
+    <string id="ErrNoKey">Introduce la clave de OpenAI en los ajustes de la app en Garmin Connect</string>
+    <string id="ErrNoPhone">Sin conexión con el teléfono</string>
+    <string id="ErrBadKey">Clave de API no válida</string>
+    <string id="ErrQuota">Límite de solicitudes o sin saldo</string>
+    <string id="ErrTooLarge">Grabación demasiado grande</string>
+    <string id="ErrMic">Micrófono no disponible</string>
+    <string id="ErrEmpty">No se reconoció nada</string>
+    <string id="ErrGeneric">Error</string>
+
+    <string id="LengthTitle">Longitud de la respuesta</string>
+    <string id="LenShort">Corta</string>
+    <string id="LenMedium">Detallada</string>
+    <string id="LenLong">Extensa</string>
+    <string id="LenShortSub">1-2 pantallas</string>
+    <string id="LenMediumSub">2-4 pantallas</string>
+    <string id="LenLongSub">4-8 pantallas</string>
+</strings>

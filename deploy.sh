@@ -30,7 +30,7 @@ fi
 STAGE="bin/device-build"
 rm -rf "$STAGE"
 mkdir -p "$STAGE"
-cp -R manifest.xml monkey.jungle source resources resources-ukr "$STAGE/"
+cp -R manifest.xml monkey.jungle source resources resources-* "$STAGE/"
 sed -i '' "s|<property id=\"openaiKey\" type=\"string\"></property>|<property id=\"openaiKey\" type=\"string\">$API_KEY</property>|" \
     "$STAGE/resources/settings/properties.xml"
 grep -q "$API_KEY" "$STAGE/resources/settings/properties.xml" || { echo "Failed to inject key." >&2; exit 1; }

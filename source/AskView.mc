@@ -4,7 +4,7 @@ import Toybox.System;
 import Toybox.Math;
 import Toybox.WatchUi;
 
-const APP_VERSION = "0.2";
+const APP_VERSION = "0.4";
 
 // Minimal UI for a 280x280 round MIP screen (64 colors): black background,
 // white text, one orange accent, red while recording.
@@ -82,7 +82,7 @@ class AskView extends WatchUi.View {
         var cy = dc.getHeight() / 2 - 10;
         dc.setColor(ACCENT, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(cx, cy, 54);
-        drawMic(dc, cx, cy, Graphics.COLOR_WHITE);
+        drawMic(dc, cx, cy, Graphics.COLOR_WHITE, ACCENT);
 
         dc.setColor(DIM, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, 30, Graphics.FONT_XTINY,
@@ -91,9 +91,9 @@ class AskView extends WatchUi.View {
         // Answer length (changed with UP/DOWN).
         var mode = _c.getLengthMode();
         dc.setColor(ACCENT, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, cy + 60, Graphics.FONT_TINY, AskController.lengthName(mode), Graphics.TEXT_JUSTIFY_CENTER);
-        dc.setColor(DIM, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, cy + 82, Graphics.FONT_XTINY, AskController.lengthHint(mode), Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(cx, cy + 64, Graphics.FONT_XTINY,
+            AskController.lengthName(mode) + " (" + AskController.lengthHint(mode) + ")",
+            Graphics.TEXT_JUSTIFY_CENTER);
         // Arrows next to the UP / DOWN buttons on the left bezel.
         drawTriangle(dc, 24, 100, true, (mode as Number) > LENGTH_SHORT ? ACCENT : FAINT);
         drawTriangle(dc, 24, 180, false, (mode as Number) < LENGTH_LONG ? ACCENT : FAINT);
@@ -143,7 +143,7 @@ class AskView extends WatchUi.View {
         var r = 50 + (pulse < 4 ? pulse : 8 - pulse) * 2;
         dc.setColor(REC, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(cx, cy, r);
-        drawMic(dc, cx, cy, Graphics.COLOR_WHITE);
+        drawMic(dc, cx, cy, Graphics.COLOR_WHITE, REC);
 
         var secs = (total - elapsed + 999) / 1000;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
@@ -232,14 +232,29 @@ class AskView extends WatchUi.View {
 
     // ---------- drawing helpers ----------
 
-    private function drawMic(dc as Dc, cx as Number, cy as Number, color as Number) as Void {
+    // Microphone: capsule, U-shaped holder (bottom half), stem and base.
+    // The holder is drawn as a filled ring with the top half erased in the
+    // background color, so its band has a constant width and clean ends
+    // (pen-drawn arcs with thick strokes leave jagged joins on MIP).
+    private function drawMic(dc as Dc, cx as Number, cy as Number, color as Number, bg as Number) as Void {
+        var hy = cy - 6;        // holder center
+        var outer = 20;
+        var inner = 16;
+        // holder ring
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(cx - 9, cy - 26, 18, 32, 9);
-        dc.setPenWidth(3);
-        dc.drawArc(cx, cy - 4, 16, Graphics.ARC_CLOCKWISE, 180, 0);
-        dc.drawLine(cx, cy + 12, cx, cy + 22);
-        dc.drawLine(cx - 9, cy + 22, cx + 10, cy + 22);
-        dc.setPenWidth(1);
+        dc.fillCircle(cx, hy, outer);
+        dc.setColor(bg, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx, hy, inner);
+        dc.fillRectangle(cx - outer - 1, hy - outer - 1, 2 * outer + 2, outer + 1); // erase top half
+        // rounded tips at the ends of the holder
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx - (outer + inner) / 2, hy, (outer - inner) / 2);
+        dc.fillCircle(cx + (outer + inner) / 2, hy, (outer - inner) / 2);
+        // capsule
+        dc.fillRoundedRectangle(cx - 10, cy - 30, 20, 34, 10);
+        // stem and base
+        dc.fillRectangle(cx - 2, hy + outer - 1, 4, 9);
+        dc.fillRoundedRectangle(cx - 11, hy + outer + 6, 22, 4, 2);
     }
 
     private function splitLines(s as String) as Array<String> {

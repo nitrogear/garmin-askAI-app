@@ -11,4 +11,10 @@
     <setting propertyKey="@Properties.transcribeModel" title="@Strings.SetSttModelTitle">
         <settingConfig type="alphaNumeric"/>
     </setting>
+    <setting propertyKey="@Properties.webSearch" title="@Strings.SetWebSearchTitle">
+        <settingConfig type="boolean"/>
+    </setting>
+    <setting propertyKey="@Properties.sendLocation" title="@Strings.SetLocationTitle">
+        <settingConfig type="boolean"/>
+    </setting>
 </settings>

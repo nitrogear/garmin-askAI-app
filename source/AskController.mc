@@ -100,11 +100,33 @@ class AskController {
         return WatchUi.loadResource(ids[mode as Number]) as String;
     }
 
-    // Base prompt + rule for the selected length.
-    private function systemPrompt(mode as LengthMode) as String {
-        var rules = [Rez.Strings.LenRuleShort, Rez.Strings.LenRuleMedium, Rez.Strings.LenRuleLong];
-        return (WatchUi.loadResource(Rez.Strings.SystemPrompt) as String) + " " +
-            (WatchUi.loadResource(rules[mode as Number]) as String);
+    // Base prompt + length rule + date/time + (location) + (search rule) + language.
+    private function systemPrompt(mode as LengthMode, language as String?, search as Boolean) as String {
+        var prompt = Prompts.SYSTEM + " " + (Prompts.LENGTH_RULES[mode as Number] as String);
+        prompt += " " + Prompts.dateTimeRule();
+        if (boolProp("sendLocation", true)) {
+            var loc = null;
+            try {
+                loc = Prompts.locationRule();
+            } catch (e) {
+            }
+            if (loc != null) {
+                prompt += " " + loc;
+            }
+        }
+        if (search) {
+            prompt += " " + Prompts.SEARCH_RULE;
+        }
+        if (language != null && language.length() > 0) {
+            prompt += " " + Prompts.languageRule(language);
+        }
+        System.println("Prompt: " + prompt);
+        return prompt;
+    }
+
+    private function boolProp(key as String, fallback as Boolean) as Boolean {
+        var v = Application.Properties.getValue(key);
+        return v instanceof Boolean ? v : fallback;
     }
 
     // ---------- user actions ----------
@@ -214,13 +236,17 @@ class AskController {
         question = text;
         setState(STATE_THINKING);
         var mode = getLengthMode();
-        (_client as OpenAIClient).ask(
-            text,
-            prop("chatModel", "gpt-6-luna"),
-            prop("reasoningEffort", ""),
-            systemPrompt(mode),
-            LENGTH_TOKENS[mode as Number] as Number
-        );
+        var client = _client as OpenAIClient;
+        var search = boolProp("webSearch", true);
+        var prompt = systemPrompt(mode, client.language, search);
+        var model = prop("chatModel", "gpt-6-luna");
+        var effort = prop("reasoningEffort", "");
+        var tokens = LENGTH_TOKENS[mode as Number] as Number;
+        if (search) {
+            client.askWithSearch(text, model, effort, prompt, tokens);
+        } else {
+            client.ask(text, model, effort, prompt, tokens);
+        }
     }
 
     function onAnswered(code as Number, text as String?, err as String?) as Void {

@@ -3,4 +3,6 @@
     <property id="chatModel" type="string">gpt-6-luna</property>
     <property id="reasoningEffort" type="string">none</property>
     <property id="transcribeModel" type="string">gpt-transcribe</property>
+    <property id="webSearch" type="boolean">true</property>
+    <property id="sendLocation" type="boolean">true</property>
 </properties>

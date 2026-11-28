@@ -1,0 +1,33 @@
+<strings>
+    <string id="AppName">Ask AI</string>
+
+    <string id="SetKeyTitle">OpenAI-API-Schlüssel</string>
+    <string id="SetKeyPrompt">sk-...</string>
+    <string id="SetChatModelTitle">Antwortmodell</string>
+    <string id="SetSttModelTitle">Spracherkennungsmodell</string>
+    <string id="SetWebSearchTitle">Websuche (aktuelle Infos, Zusatzkosten)</string>
+    <string id="SetLocationTitle">Ungefähren Standort senden</string>
+    <string id="SetEffortTitle">Reasoning effort (leer = Standard)</string>
+
+    <string id="HintTap">Tippen oder START</string>
+    <string id="VersionLabel">Version</string>
+    <string id="Recording">Höre zu</string>
+    <string id="Transcribing">Erkenne</string>
+    <string id="Thinking">Denke nach</string>
+    <string id="ErrNoKey">OpenAI-Schlüssel in den App-Einstellungen in Garmin Connect eintragen</string>
+    <string id="ErrNoPhone">Keine Verbindung zum Telefon</string>
+    <string id="ErrBadKey">Ungültiger API-Schlüssel</string>
+    <string id="ErrQuota">Anfragelimit oder kein Guthaben</string>
+    <string id="ErrTooLarge">Aufnahme zu groß</string>
+    <string id="ErrMic">Mikrofon nicht verfügbar</string>
+    <string id="ErrEmpty">Nichts erkannt</string>
+    <string id="ErrGeneric">Fehler</string>
+
+    <string id="LengthTitle">Antwortlänge</string>
+    <string id="LenShort">Kurz</string>
+    <string id="LenMedium">Ausführlich</string>
+    <string id="LenLong">Erweitert</string>
+    <string id="LenShortSub">1-2 Seiten</string>
+    <string id="LenMediumSub">2-4 Seiten</string>
+    <string id="LenLongSub">4-8 Seiten</string>
+</strings>

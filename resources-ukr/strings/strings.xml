@@ -5,6 +5,8 @@
     <string id="SetKeyPrompt">sk-...</string>
     <string id="SetChatModelTitle">Модель для відповіді</string>
     <string id="SetSttModelTitle">Модель розпізнавання мови</string>
+    <string id="SetWebSearchTitle">Пошук в інтернеті (актуальні дані, додаткова оплата)</string>
+    <string id="SetLocationTitle">Надсилати приблизну локацію</string>
     <string id="SetEffortTitle">Reasoning effort (порожньо = типово)</string>
 
     <string id="HintTap">Торкніться або START</string>
@@ -29,8 +31,4 @@
     <string id="LenMediumSub">2-4 екрани</string>
     <string id="LenLongSub">4-8 екранів</string>
 
-    <string id="SystemPrompt">Ти голосовий асистент, відповідь читають на маленькому круглому екрані годинника. Відповідай мовою запитання (типово українською). Лише простий текст: без markdown, заголовків, списків з маркерами та емодзі. Починай одразу з суті, без вступу та повторення питання.</string>
-    <string id="LenRuleShort">Довжина: коротка відповідь на 3-5 речень, приблизно 300-550 символів.</string>
-    <string id="LenRuleMedium">Довжина: змістовна відповідь на 6-10 речень, приблизно 600-1100 символів. Дай головне й ключові деталі. Можна 2-3 абзаци, розділені порожнім рядком.</string>
-    <string id="LenRuleLong">Довжина: розгорнута відповідь на 12-25 речень, приблизно 1200-2300 символів. Розбий на 3-6 абзаців, розділених порожнім рядком. Дай пояснення, деталі та приклади.</string>
 </strings>
